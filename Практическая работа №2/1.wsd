@@ -1,0 +1,88 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Гость" as Guest
+actor "Цифровой художник" as Artist
+actor "Заказчик" as Customer
+actor "Администратор" as Admin
+actor "Платёжная система" as Payment
+
+rectangle "ИС «Фриланс-платформа для цифровых художников»" {
+  
+  ' Регистрация и авторизация
+  usecase "Регистрация" as UC1
+  usecase "Авторизация" as UC2
+  usecase "2FA-аутентификация" as UC3
+  
+  ' Портфолио
+  usecase "Управление портфолио" as UC4
+  usecase "Загрузка работы" as UC5
+  usecase "Генерация хеша" as UC6
+  
+  ' Заказы
+  usecase "Поиск заказов" as UC7
+  usecase "Подача заявки" as UC8
+  usecase "Создание заказа" as UC9
+  usecase "Выбор исполнителя" as UC10
+  
+  ' Финансы
+  usecase "Оплата (Эскроу)" as UC11
+  usecase "Получение выплаты" as UC12
+  
+  ' Коммуникация
+  usecase "Чат" as UC13
+  
+  ' Арбитраж
+  usecase "Арбитраж" as UC14
+  usecase "Подача жалобы" as UC15
+  
+  ' Администрирование
+  usecase "Модерация контента" as UC16
+  usecase "Управление пользователями" as UC17
+  
+  ' Поиск
+  usecase "Просмотр портфолио" as UC18
+  usecase "Поиск исполнителей" as UC19
+}
+
+' Связи акторов
+Guest --> UC1
+Guest --> UC2
+Guest --> UC18
+Guest --> UC19
+
+Artist --> UC2
+Artist --> UC4
+Artist --> UC5
+Artist --> UC7
+Artist --> UC8
+Artist --> UC13
+Artist --> UC12
+Artist --> UC15
+
+Customer --> UC2
+Customer --> UC9
+Customer --> UC10
+Customer --> UC11
+Customer --> UC13
+Customer --> UC15
+Customer --> UC18
+Customer --> UC19
+
+Admin --> UC14
+Admin --> UC16
+Admin --> UC17
+
+Payment --> UC11
+
+' Include связи
+UC2 ..> UC3 : <<include>>
+UC5 ..> UC6 : <<include>>
+UC11 ..> UC3 : <<include>>
+
+' Extend связи
+UC18 ..> UC15 : <<extend>>
+UC11 ..> UC15 : <<extend>>
+
+@enduml
